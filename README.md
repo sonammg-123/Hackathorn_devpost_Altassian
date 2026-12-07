@@ -72,4 +72,4 @@ This is an implementation baseline, not a claim of a completed submission. Offli
 
 ## Automated checks
 
-GitHub Actions runs the backend JavaScript syntax checks and the offline analysis tests on every push and pull request to `main`, using Node.js 24.22.1. The direct Forge SDK dependencies are pinned to exact versions so a new `latest` release cannot silently change the app between builds. Run `npm run lint:js` and `npm test` locally. Forge's full `forge lint` and deployment checks still require the Forge CLI and a registered Forge app ID.
+GitHub Actions runs backend JavaScript syntax checks, JSX parsing, offline analysis tests, and Atlassian `forge lint` on every push and pull request to `main`, using Node.js 24.22.1 and the current Forge CLI. The direct Forge SDK dependencies are pinned to exact versions so a new `latest` release cannot silently change the app between builds. Run `npm run lint:js` and `npm test` locally. Forge's full `forge lint` and deployment checks still require the Forge CLI and a registered Forge app ID.

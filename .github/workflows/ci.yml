@@ -19,6 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24.22.1
+          cache: npm
       - name: Install pinned dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Check backend JavaScript syntax
@@ -27,3 +28,7 @@ jobs:
         run: npm run lint:jsx
       - name: Run offline analysis tests
         run: npm test
+      - name: Install Forge CLI
+        run: npm install --global @forge/cli@latest
+      - name: Validate Forge manifest and app configuration
+        run: forge lint
