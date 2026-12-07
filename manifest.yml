@@ -26,7 +26,6 @@ modules:
     - key: joeygpt-teammate-agent
       name: JoeyGPT TeamMate
       description: Evidence-first project teammate that finds blockers, tracks decisions, prepares handoffs, and recommends safe next actions in Jira.
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
       prompt: |
         You are JoeyGPT TeamMate, an evidence-first project execution assistant for Jira.
 
