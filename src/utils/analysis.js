@@ -31,7 +31,7 @@ function daysSince(value, now) {
 function calendarDaysSince(value, now) {
   // Jira due dates are date-only values. Compare calendar days so an issue
   // becomes overdue just after its due date ends, not 24 hours later.
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ''));
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
   if (!match) return null;
   const [, year, month, day] = match;
   const dueDay = Date.UTC(Number(year), Number(month) - 1, Number(day));
