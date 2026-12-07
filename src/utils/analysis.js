@@ -28,6 +28,17 @@ function daysSince(value, now) {
   return Number.isNaN(parsed.getTime()) ? null : Math.floor((now - parsed) / 86400000);
 }
 
+function calendarDaysSince(value, now) {
+  // Jira due dates are date-only values. Compare calendar days so an issue
+  // becomes overdue just after its due date ends, not 24 hours later.
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ''));
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const dueDay = Date.UTC(Number(year), Number(month) - 1, Number(day));
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.floor((today - dueDay) / 86400000);
+}
+
 function commentText(comment) {
   return adfToText(comment?.body) || String(comment?.body || '');
 }
@@ -62,7 +73,7 @@ export function analyzeIssue(issue, options = {}) {
   const comments = Array.isArray(fields.comment?.comments) ? fields.comment.comments : [];
   const linked = linkedIssues(fields);
   const updatedDays = daysSince(fields.updated, now);
-  const dueDays = fields.duedate ? daysSince(fields.duedate + 'T23:59:59', now) : null;
+  const dueDays = fields.duedate ? calendarDaysSince(fields.duedate, now) : null;
   const risks = [];
   const decisions = [];
   const evidence = [];
