@@ -1,7 +1,7 @@
 # Register this app with `forge register "JoeyGPT TeamMate"` before deploying.
 # Forge will replace the app.id placeholder with a unique app ID for your account.
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_APP_ID
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
   runtime:
     name: nodejs24.x
   rovo:
