@@ -1,0 +1,25 @@
+name: Test JoeyGPT TeamMate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up supported Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+      - name: Check backend JavaScript syntax
+        run: npm run lint:js
+      - name: Run offline analysis tests
+        run: npm test

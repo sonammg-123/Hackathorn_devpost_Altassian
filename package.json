@@ -8,13 +8,14 @@
     "test": "node --test",
     "lint:forge": "forge lint",
     "deploy": "forge deploy",
-    "install:demo": "forge install --demo-site"
+    "install:demo": "forge install --demo-site",
+    "lint:js": "node --check src/index.js && node --check src/resolvers/index.js && node --check src/resolvers/actions.js && node --check src/utils/analysis.js"
   },
   "dependencies": {
-    "@forge/api": "latest",
-    "@forge/bridge": "latest",
-    "@forge/react": "latest",
-    "@forge/resolver": "latest",
-    "react": "^18.3.1"
+    "@forge/api": "8.6.0",
+    "@forge/bridge": "7.5.0",
+    "@forge/react": "12.6.1",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
   }
 }

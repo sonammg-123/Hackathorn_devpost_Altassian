@@ -69,3 +69,7 @@ This project is published at https://github.com/sonammg-123/Hackathorn_devpost_A
 ## Important status
 
 This is an implementation baseline, not a claim of a completed submission. Offline tests can run without credentials. Forge registration, `forge lint`, deployment, Jira installation, Rovo entitlement, MCP exposure, follow-up creation, judge sharing, and the public YouTube demo must still be validated on the user's Atlassian account.
+
+## Automated checks
+
+GitHub Actions runs the backend JavaScript syntax checks and the offline analysis tests on every push and pull request to `main`, using Node.js 24.22.1. The direct Forge SDK dependencies are pinned to exact versions so a new `latest` release cannot silently change the app between builds. Run `npm run lint:js` and `npm test` locally. Forge's full `forge lint` and deployment checks still require the Forge CLI and a registered Forge app ID.
