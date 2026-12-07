@@ -52,7 +52,7 @@ function App() {
     if (!report) return;
     setBusy(true); setNotice('');
     try {
-      const result = await invoke('createFollowupForIssue', { issueKey: report.issueKey, userApproved: true });
+      const result = await invoke('createFollowupForIssue', { issueKey: report.issueKey, summary: report.suggestedFollowup?.summary, description: report.suggestedFollowup?.description, userApproved: true });
       if (!result?.ok) throw new Error(result?.error || 'The follow-up was not created.');
       setNotice(result.result?.message || `Created ${result.result?.issueKey}.`);
     } catch (err) { setNotice(err.message || 'Could not create follow-up.'); }
