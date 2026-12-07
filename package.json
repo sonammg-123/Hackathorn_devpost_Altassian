@@ -1,0 +1,20 @@
+{
+  "name": "joeygpt-codegeist-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JoeyGPT TeamMate — an evidence-first Jira teammate built on Atlassian Forge and Rovo.",
+  "scripts": {
+    "test": "node --test",
+    "lint:forge": "forge lint",
+    "deploy": "forge deploy",
+    "install:demo": "forge install --demo-site"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/bridge": "latest",
+    "@forge/react": "latest",
+    "@forge/resolver": "latest",
+    "react": "^18.3.1"
+  }
+}

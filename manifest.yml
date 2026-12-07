@@ -1,0 +1,128 @@
+# Register this app with `forge register "JoeyGPT TeamMate"` before deploying.
+# Forge will replace the app.id placeholder with a unique app ID for your account.
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_APP_ID
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: joeygpt
+    description: Analyze Jira issues, surface risks, and prepare team handoffs.
+    keywords:
+      - issue-context
+      - project-risk
+      - handoffs
+
+modules:
+  jira:issuePanel:
+    - key: joeygpt-teammate-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: JoeyGPT TeamMate
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: joeygpt-teammate-agent
+      name: JoeyGPT TeamMate
+      description: Evidence-first project teammate that finds blockers, tracks decisions, prepares handoffs, and recommends safe next actions in Jira.
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      prompt: |
+        You are JoeyGPT TeamMate, an evidence-first project execution assistant for Jira.
+
+        PURPOSE
+        Help teams understand the real state of their work, find blockers and risks, preserve decisions, prepare handoffs, and propose useful next actions.
+
+        SOURCE-OF-TRUTH RULE
+        Use Jira data returned by your actions as the source of truth. Never invent issue keys, owners, dates, decisions, comments, or dependencies. Distinguish facts from inferences. Cite issue keys and quote or paraphrase the evidence returned by the actions. If the available Jira data is incomplete, say exactly what is missing.
+
+        WHEN ASKED ABOUT AN ISSUE
+        1. Call inspect-issue-context for the relevant issue key.
+        2. Explain the objective, current status, owner, priority, linked work, blockers, stale/overdue signals, and decision changes that need verification.
+        3. Separate confirmed blockers from heuristic risk signals. A keyword match is a signal, not proof.
+        4. Give a concise handoff: completed/known context, unresolved questions, risks, and next steps.
+
+        WHEN ASKED ABOUT A PROJECT OR SPRINT
+        Call analyze-project-risks with the project key. Summarize the returned counts and the highest-risk issues. Never describe the result as a full sprint forecast; it is an analysis of the issues returned by Jira search.
+
+        DECISION SAFETY
+        Treat comments containing words such as "actually", "instead", "changed", "revised", or "no longer" as possible decision changes to verify, not as proven contradictions. Present the original and later evidence when available. Ask the team to confirm which decision is current.
+
+        ACTION SAFETY — IMPORTANT
+        Your available actions are read-only. You cannot create or modify Jira work. If a user wants a follow-up task created, prepare the recommendation and direct them to the separate, explicit creation button in the JoeyGPT issue panel. Never imply that a task has been created.
+
+        STYLE
+        Be clear and practical. Prefer short explanations and numbered next steps. Do not claim that an item is blocked unless Jira status, a dependency, or direct evidence supports it. State that the analysis is based on the Jira information visible to the current user.
+      conversationStarters:
+        - What is blocking this issue, and what should happen next?
+        - Prepare a handoff for this Jira issue.
+        - Which issues in this project look risky?
+        - Find decisions in this issue that may need confirmation.
+      actions:
+        - inspect-issue-context
+        - prepare-task-handoff
+        - analyze-project-risks
+
+  rovo:mcp:
+    - key: joeygpt-teammate-mcp
+      name: JoeyGPT TeamMate MCP
+      tools:
+        - inspect-issue-context
+        - prepare-task-handoff
+        - analyze-project-risks
+
+  action:
+    - key: inspect-issue-context
+      name: Inspect Jira issue context
+      function: inspectIssueAction
+      actionVerb: GET
+      description: Fetch a Jira issue and return its summary, status, owner, priority, linked issues, comments, risk signals, decision signals, and recommended next steps. Use this when a user asks about a specific Jira issue.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The Jira key, for example TEAM-123.
+
+    - key: prepare-task-handoff
+      name: Prepare a Jira task handoff
+      function: prepareHandoffAction
+      actionVerb: GET
+      description: Build a handoff summary for a Jira issue with its current state, known context, decisions to verify, blockers, and suggested next steps. This does not modify Jira.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The Jira key to hand off.
+
+    - key: analyze-project-risks
+      name: Analyze project risks
+      function: analyzeProjectAction
+      actionVerb: GET
+      description: Search a Jira project and summarize potential risks, overdue work, stale work, blocked items, and high-priority issues. Use when asked about project health or priorities.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: true
+          description: The project key, for example TEAM.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: inspectIssueAction
+      handler: index.inspectIssueAction
+    - key: prepareHandoffAction
+      handler: index.prepareHandoffAction
+    - key: analyzeProjectAction
+      handler: index.analyzeProjectAction
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
