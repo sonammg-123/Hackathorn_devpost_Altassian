@@ -2,159 +2,70 @@
 
 **From scattered context to clear action.**
 
-JoeyGPT TeamMate is a standalone Atlassian Forge app for Jira. It helps teams understand the context around a work item, surface blockers and risk signals, preserve decision history, prepare handoffs, and create a follow-up Jira task only after an explicit user action.
+JoeyGPT TeamMate is a standalone Atlassian Forge application for Jira. It gives teams an evidence-first snapshot of an issue, highlights delivery risks and possible decision changes, prepares handoffs, and creates a follow-up task only after an explicit user click.
 
-This repository is intentionally separate from the existing live JoeyGPT repository. It does not import, modify, deploy, or depend on the current JoeyGPT frontend or backend.
+This repository is separate from the existing live JoeyGPT project. It does not import, modify, deploy, or depend on `sonammg-123/JoeyGPT`.
 
-## What is implemented in this starter
+## Features
 
-- **Jira issue panel** using `jira:issuePanel` and the current Forge UI Kit.
-- **Context Intelligence**: reads issue summary, description, status, owner, priority, due date, comments, and linked issues using the current user's Jira permissions.
-- **Blocker and Risk Signals**: checks overdue due dates, blocked status/comment language, open linked dependencies, stale updates, missing owners, and missing descriptions.
-- **Decision Signals**: surfaces comments that look like decisions and flags correction language such as "actually", "instead", or "no longer" for human verification. It does not claim that a semantic contradiction has been proven.
-- **Smart Handoff**: creates a ready-to-share handoff containing context, risks, decisions to verify, and next steps.
-- **Project Health Snapshot**: analyses up to 30 issues returned by a Jira JQL search, with counts and a short list of items to inspect.
-- **Human-approved Follow-up**: creates a Task in the same project only when a person clicks the create button in the issue panel.
-- **Rovo Agent and actions**: an app-based Rovo Agent with read-only issue/project actions. Jira task creation is available only through the issue panel button, not through Rovo or MCP tools.
-- **Atlassian Rovo MCP server**: exposes the three read-only Jira tools to custom Rovo agents and MCP-compatible clients (Preview); the write operation is deliberately not exposed through MCP.
-- **Unit tests** for the deterministic analysis logic.
+- Jira issue panel with a context snapshot: summary, status, assignee, priority, due date, comments, and linked work.
+- Deterministic risk signals for overdue work, stale updates, missing owners/descriptions, blocked language, and open dependencies.
+- Decision-change signals that are explicitly labelled as heuristics to verify, not proven contradictions.
+- Smart handoff containing known context, risk signals, decisions to verify, and next steps.
+- Project health snapshot for up to 30 issues visible to the current user.
+- Human-approved follow-up Task creation in the source issue's project, followed by an issue link when Jira permits it.
+- App-based Rovo Agent with three read-only tools.
+- Rovo MCP module exposing the same three read-only tools (Preview).
+- Offline unit tests for the deterministic analysis logic.
 
-## Cost and model approach
+## Cost model
 
-The core issue panel uses Jira data and deterministic checks. It does **not** call Groq, Gemini, OpenAI, Hugging Face, or another external model API, and it does not need an external model key. There are no external service endpoints or model-provider secrets in this project.
+The Jira panel's analysis is deterministic JavaScript. It does not call Groq, Gemini, OpenAI, Hugging Face, or any external model API, and needs no model API key. The conversational component is an Atlassian Rovo Agent; Rovo availability and any usage limits depend on the Atlassian site and plan. The core panel still works without Rovo.
 
-The conversational AI teammate is declared as an Atlassian **Rovo Agent**. Rovo's language-model service is provided by Atlassian; its availability depends on the Atlassian site, plan, feature entitlement, and usage limits. This project does not promise that Rovo is available on every free Jira site. If Rovo is not enabled, the Jira issue panel and deterministic analysis can still be tested independently.
+Rovo MCP is a Preview capability. It requires Rovo to be active and Forge CLI 13.3.0 or newer. External MCP access is disabled by default and must be enabled by an Atlassian site/org admin. No task-creation operation is exposed through Rovo or MCP.
 
-The manifest also exposes the same read-only tools through **Rovo MCP** (currently Preview). Rovo MCP must be available on your site; the Forge CLI must be version 13.3.0 or newer. External MCP access is disabled by default and must be enabled by a site/org admin. The app exposes only read tools through MCP; Jira task creation is available only through the explicit button in the Jira panel.
+## Quick start
 
-Forge developer environments and Atlassian product access may have plan limits. Check your Atlassian account before relying on any free tier. Do not enter payment details just to follow this guide.
-
-## Requirements
-
-- A Node.js version accepted by the current Forge CLI (Atlassian currently documents Node.js 22.23.4+, 24.22.1+, or 26.12.1+ for the CLI; Node 22.16 is too old). The app function runtime is set to **Node.js 26.x**.
-- npm.
-- An Atlassian account and a Jira Cloud development/demo site.
-- Access to Atlassian Forge and Rovo on that site for the bonus-agent and MCP demonstrations.
-- Forge CLI 13.3.0 or newer for the Rovo MCP module.
-- GitHub account if you want to publish this as a separate repository. The separate public repository is https://github.com/sonammg-123/Hackathorn_devpost_Altassian. This project is not part of the live `sonammg-123/JoeyGPT` repository.
-
-## Run the tests first
+Requirements: Node.js supported by the current Forge CLI (Atlassian currently documents 22.23.4+, 24.22.1+, or 26.12.1+ for the CLI), npm, an Atlassian account, a Jira Cloud development site, and Forge CLI 13.3.0+ for the MCP module.
 
 ```bash
 npm test
-```
-
-The pure risk/decision/handoff logic does not need Forge credentials or network access.
-
-## Set up Forge (one-time)
-
-Install the current CLI and log in:
-
-```bash
 npm install -g @forge/cli@latest
 forge --version
 forge login
-```
-
-The Forge login step opens Atlassian authentication. It is not the same as JoeyGPT Google login.
-
-## Register, deploy, and install
-
-Run these commands from the root of this repository:
-
-```bash
-forge register "JoeyGPT TeamMate"
+forge register "JoeyGPT TeamMate"   # run once; creates the Forge app ID
 forge lint
 forge deploy -e development
 forge install --demo-site -e development
 ```
 
-`forge register` creates a fresh Forge app identity and updates the placeholder `app.id` in `manifest.yml`. Do not run `forge register` repeatedly after the app has been deployed; it creates a new app identity and disconnects the previous app's environments/settings.
+Open a Jira issue in Jira's **new issue view**, then open the JoeyGPT TeamMate issue panel. The panel does not work in Jira's old issue view. To use your own site, replace the demo install command with `forge install -e development -s YOUR-SITE.atlassian.net -p Jira`.
 
-If you prefer your own Jira Cloud site rather than the demo site:
+Use `forge tunnel -e development` for development and `forge logs -e development` to inspect logs. After changes, run `forge lint` and `forge deploy -e development` again.
 
-```bash
-forge install -e development -s YOUR-SITE.atlassian.net -p Jira
-```
+## What the analysis means
 
-Open a Jira issue in the **new issue view**, then open the JoeyGPT TeamMate issue panel. The panel module is not supported in Jira's old issue view.
+JoeyGPT separates Jira facts, heuristic signals, and recommendations. A past due date is a Jira fact; a comment phrase like "waiting on" is a signal; a suggested next action is a recommendation. Signals are not proof that a task is blocked. Project analysis is limited to up to 30 issues returned by the current query, not a complete sprint forecast.
 
-## Develop and view logs
+## Permissions and privacy
 
-```bash
-forge tunnel -e development
-```
+The app reads Jira information as the current user using `api.asUser()`. Jira permissions remain in force. It asks for `read:jira-work` and `write:jira-work`; the write scope is used only by the issue-panel follow-up button. No issue content is sent to an external model provider or stored in an app database. No secrets or API keys are needed for the deterministic panel.
 
-In another terminal, after changes:
+Rovo and MCP actions are read-only. The follow-up task is not exposed as a Rovo/MCP tool. The panel button is a real Jira write operation; test using a development project and account with Create Issues permission.
 
-```bash
-forge lint
-forge deploy -e development
-```
+## Codegeist submission
 
-View runtime logs:
+- Main category: **Apps for Software Teams**
+- Bonus targets: **Best Agents — Rovo** and **Best app with Atlassian MCP** (claim only after live validation)
+- Demo: show issue context, evidence-backed risk signals, handoff, project health, Rovo actions, MCP tools, and an explicitly approved follow-up task.
+- Submission needs a judge installation link and a public YouTube demo under five minutes.
 
-```bash
-forge logs -e development
-```
+See `docs/SETUP_IN_PLAIN_ENGLISH.md`, `docs/JUDGES_DEMO.md`, `docs/PRIVACY_AND_SAFETY.md`, and `docs/HACKATHON_SUBMISSION.md`.
 
-## Share with judges
+## Repository
 
-When the app is ready, enable app sharing in the Atlassian Developer Console. For testers outside the app's contributor list, the app's distribution status must be set to **Sharing**. Then create an installation link following Atlassian's current "Start sharing your app" instructions. Do not use a private developer install link for judges who are not app contributors.
+This project is published at https://github.com/sonammg-123/Hackathorn_devpost_Altassian. The live JoeyGPT repository remains separate: https://github.com/sonammg-123/JoeyGPT.
 
-Before sharing, test with a non-admin account that has Browse Projects, Edit Issues (the issue-panel button requires edit permission), and Create Issues permissions. The app intentionally runs Jira requests as the current user and therefore does not bypass Jira permissions.
+## Important status
 
-## Permissions
-
-The manifest requests only these classic Jira scopes:
-
-- `read:jira-work` — read issues and project work data.
-- `write:jira-work` — create the follow-up task after an explicit click in the Jira panel.
-
-Jira project permissions still apply. A user who cannot browse an issue cannot use the app to read it, even if the Forge app has the read scope.
-
-## Important limitations to resolve before judging
-
-1. **Rovo availability:** the agent only appears if Rovo is enabled for your Atlassian site and the app deploy passes Atlassian's checks.
-2. **Confluence context:** this first release is Jira-focused. An app-based Rovo Agent installed only in Jira does not automatically read Confluence. Multi-product compatibility and Confluence scopes/modules are a separate extension.
-3. **Decision conflicts:** the first release flags likely decision-change language. It does not claim to perform reliable semantic contradiction detection.
-4. **Issue type:** follow-up creation uses the common Jira issue type `Task`. If your project uses a different issue type or disallows Task creation, adjust the `issuetype` in `src/resolvers/index.js` or project configuration.
-5. **Project snapshot:** the report is limited to the first 30 results from the query, ordered by priority and update date. It is not a complete sprint forecast.
-6. **Build validation:** this source bundle has not been deployed to your Atlassian site. You must run Forge CLI lint/deploy against your own account and resolve any tenant-specific permission or plan issues.
-
-## GitHub repository
-
-This folder is intended for a new repository named `JoeyGPT-Codegeist-2026`, separate from the live `sonammg-123/JoeyGPT` project. Follow [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md) to publish it. The new GitHub repository has not been created automatically from this environment.
-
-## Repository layout
-
-```text
-manifest.yml                 Forge app, Jira issue panel, Rovo Agent, MCP server, actions
-src/index.js                 Forge function exports
-src/frontend/index.jsx       Jira issue panel UI
-src/resolvers/index.js       Jira API operations and UI resolvers
-src/resolvers/actions.js     Rovo action handlers
-src/utils/analysis.js        Pure risk, decision, project and handoff logic
-tests/analysis.test.js       Offline unit tests
-docs/                       Setup, GitHub, submission, privacy and judging notes
-demo/                       Demo scenario for recording
-```
-
-## Privacy and security
-
-- No external AI provider is configured.
-- No Jira issue content is stored by this app in its own database.
-- Jira REST calls run as the current user (`api.asUser()`).
-- Issue creation is triggered only by an explicit click in the Jira issue panel; it is not callable through the Rovo Agent or MCP tools.
-- The Rovo Agent and MCP tools are read-only. The follow-up task is created only by the separate Jira panel button.
-- The app asks for the minimum Jira scopes needed for reading and creating work items.
-
-## Hackathon positioning
-
-**Category:** Apps for Software Teams  
-**Bonus targets:** Best Agents — Rovo; Best app with Atlassian MCP  
-**Main demonstration:** open a Jira issue, reveal the context and risk signals with evidence, produce a handoff, inspect project health, and create a proposed follow-up only after confirmation.
-
-**MCP demonstration:** expose `inspect-issue-context`, `prepare-task-handoff`, and `analyze-project-risks` as MCP tools for a custom Rovo agent. For a third-party MCP client, an Atlassian site/org admin must explicitly enable tool exposure in Atlassian Administration; the endpoint is `https://mcp.atlassian.com/forge/<app-id-uuid>`. Rovo MCP is currently Preview and requires Rovo to be activated.
-
-This is a working implementation baseline, not a claim of a completed hackathon submission. Forge deployment, Rovo entitlement, judge installation access, and the public YouTube demo still need to be completed and verified.
+This is an implementation baseline, not a claim of a completed submission. Offline tests can run without credentials. Forge registration, `forge lint`, deployment, Jira installation, Rovo entitlement, MCP exposure, follow-up creation, judge sharing, and the public YouTube demo must still be validated on the user's Atlassian account.
