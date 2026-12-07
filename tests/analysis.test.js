@@ -121,3 +121,11 @@ test('ADF extraction handles nested content and plain strings', async () => {
   assert.equal(text, 'Hello world');
   assert.equal(adfToText('plain text'), 'plain text');
 });
+
+
+test('invalid date values do not generate an overdue flag', () => {
+  const issue = structuredClone(sampleIssue);
+  issue.fields.duedate = 'not-a-date';
+  const report = analyzeIssue(issue, { now: '2026-12-07T12:00:00.000Z' });
+  assert.ok(!report.risks.some((risk) => risk.id === 'overdue'));
+});
