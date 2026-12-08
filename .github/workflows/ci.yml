@@ -23,7 +23,7 @@ jobs:
           node-version: 24.22.1
       - name: Install pinned dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
-      - name: Check backend JavaScript syntax
+      - name: Check JavaScript syntax
         run: npm run lint:js
       - name: Parse the Forge UI Kit JSX
         run: npm run lint:jsx
@@ -36,4 +36,12 @@ jobs:
       - name: Disable Forge CLI usage analytics prompt in CI
         run: forge settings set usage-analytics false
       - name: Validate Forge manifest and app configuration
-        run: forge lint --non-interactive
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: |
+          if [ -z "$FORGE_EMAIL" ] || [ -z "$FORGE_API_TOKEN" ]; then
+            echo "::notice::Skipping authenticated Forge lint. Register the app, then add FORGE_EMAIL and FORGE_API_TOKEN as encrypted repository secrets to enable this check."
+            exit 0
+          fi
+          forge lint --non-interactive
