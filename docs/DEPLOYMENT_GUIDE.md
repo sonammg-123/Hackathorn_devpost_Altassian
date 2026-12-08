@@ -68,7 +68,7 @@ forge --version
 forge login
 ```
 
-Sign in using the Atlassian account that owns the app. This project uses the Node.js 24 runtime and includes an MCP module; the repository documentation targets Forge CLI 13.3.0 or newer. Follow the current Atlassian CLI guidance if the installed CLI reports a Node.js compatibility issue.
+Sign in using the Atlassian account that owns the app. This project uses the Node.js 24 runtime and includes an MCP module; the repository documentation targets the latest Forge CLI. Follow the current Atlassian CLI guidance if the installed CLI reports a Node.js compatibility issue.
 
 ### 4. Register the app exactly once
 
@@ -110,7 +110,24 @@ Replace `YOUR-SITE` with your Jira Cloud site hostname. Review the requested per
 
 If the app panel reports a permission or API error, check the user's project permissions and the scopes in `manifest.yml`. The app requests `read:jira-work` and `write:jira-work`; the write permission is for the explicit follow-up button.
 
-### 7. Verify Rovo and MCP before claiming those bonuses
+### 7. Prepare a judge installation link
+
+A development deployment on your own Jira site is not enough for judge access. When your app works on your test site:
+
+1. Deploy the tested app to the production environment:
+   ```powershell
+   forge deploy -e production
+   ```
+2. Open the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) and select JoeyGPT TeamMate.
+3. Open **Distribution** and edit **Distribution controls**.
+4. Choose **Sharing** (not “Not sharing”). This allows site administrators outside your own organization to install the app using the link.
+5. Select Jira as the Atlassian app the installation link should target, then save.
+6. Copy the installation link. Test it with a separate Jira Cloud site/admin account before adding it to Devpost.
+7. Put this installation link in the Devpost field for judges. Judges need to be site administrators on the Jira site where they install it.
+
+Only share the link after you've checked the production installation and the requested permissions. Deploying a development build does not create this public judge installation link.
+
+### 8. Verify Rovo and MCP before claiming those bonuses
 
 - Check that Rovo is available and enabled on the Atlassian site. Rovo access depends on the site's plan and entitlement.
 - Find the JoeyGPT TeamMate agent and test the read-only actions: inspect issue context, prepare handoff, and analyze project risks.
