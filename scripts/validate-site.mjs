@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 const root=resolve("site"),htmlPath=resolve(root,"index.html"),jsPath=resolve(root,"app.js"),cssPath=resolve(root,"styles.css");
 for(const path of [htmlPath,jsPath,cssPath,resolve(root,"favicon.svg"),resolve(root,"anime-bg.css"),resolve(root,"config.js")])assert.ok(existsSync(path),"Missing Netlify site asset: "+path);
-const html=readFileSync(htmlPath,"utf8"),js=readFileSync(jsPath,"utf8"),css=readFileSync(cssPath,"utf8");
+const html=readFileSync(htmlPath,"utf8"),js=readFileSync(jsPath,"utf8"),css=readFileSync(cssPath,"utf8"),config=readFileSync(resolve(root,"config.js"),"utf8");
 assert.match(html,/<title>[^<]+<\/title>/i);
 for(const id of ["active-project","metric-open","metric-risk","metric-overdue","metric-health","priority-list","pulse-list","prevention-list","project-grid","task-search","task-filter","task-list","insight-summary","risk-report","priority-actions","chat-messages","chat-form","chat-input","getting-started","joeygpt-availability","joeygpt-launch","welcome-modal","welcome-form","project-modal","project-form","task-modal","task-form","task-detail-modal","task-detail-content","import-file","toast"])assert.ok(html.includes('id="'+id+'"'),"Missing required interface element #"+id);
 assert.ok(html.includes('class="anime-bg"'),"The animated SVG background wrapper is missing.");
@@ -16,6 +16,8 @@ for(const feature of ["dependency","Possible decision change","Past due date","N
 assert.ok(html.includes('src="/sandwich-assembly.gif"'),"Realistic sandwich animation is not included");
 assert.ok(html.includes("not a cloud account"),"Local-only data boundary must be visible");
 assert.ok(html.includes("sonammg-123/JoeyGPT"),"The standalone JoeyGPT project link is missing.");
+assert.ok(config.includes("https://joeygpt.netlify.app/"),"The full JoeyGPT app URL is not configured.");
+assert.ok(html.includes("src=\"/config.js\""),"The JoeyGPT app config is not loaded by the website.");
 assert.ok(js.includes("Project created. Add your first work item next.")&&js.includes("joeygptAppUrl"),"Project onboarding or JoeyGPT app-link configuration is missing.");
 assert.ok(css.includes(".sidebar")&&css.includes(".project-grid")&&css.includes(".advisor-shell")&&css.includes(".getting-started")&&css.includes(".joeygpt-access")&&css.includes("@media"),"Responsive workspace styles are missing");
 const syntax=spawnSync(process.execPath,["--check",jsPath],{encoding:"utf8"});assert.equal(syntax.status,0,syntax.stderr||syntax.stdout);
