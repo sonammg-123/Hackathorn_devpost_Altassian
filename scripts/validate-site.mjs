@@ -60,6 +60,9 @@ assert.ok(
   "The sample workspace must initialize all three views."
 );
 assert.ok(css.includes(".workspace") && css.includes("@media"), "The demo needs workspace styling and responsive layout.");
+assert.ok(html.includes('class="sandwich-layer bread-bottom"') && html.includes('class="sandwich-layer bread-top"'), "The animated sandwich needs its bread layers.");
+assert.ok(["butter", "lettuce", "tomato", "cheese", "filling"].every((layer) => html.includes('sandwich-layer ' + layer)), "The animated sandwich is missing a filling layer.");
+assert.ok(css.includes("@keyframes layer-arrive") && css.includes("prefers-reduced-motion"), "The sandwich assembly needs an animation and a reduced-motion fallback.");
 
 console.log(
   "Netlify demo validation passed: " + ids.length + " unique static page IDs, " +
