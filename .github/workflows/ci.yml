@@ -1,4 +1,4 @@
-name: Test JoeyGPT TeamMate
+name: Validate JoeyGPT TeamMate
 
 on:
   push:
@@ -12,6 +12,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      FORGE_NON_INTERACTIVE: "on"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,9 +27,13 @@ jobs:
         run: npm run lint:js
       - name: Parse the Forge UI Kit JSX
         run: npm run lint:jsx
-      - name: Run offline analysis tests
+      - name: Validate the Netlify demo website
+        run: npm run validate:site
+      - name: Run offline unit tests
         run: npm test
       - name: Install Forge CLI
         run: npm install --global @forge/cli@latest
+      - name: Disable Forge CLI usage analytics prompt in CI
+        run: forge settings set usage-analytics false
       - name: Validate Forge manifest and app configuration
-        run: forge lint
+        run: forge lint --non-interactive
