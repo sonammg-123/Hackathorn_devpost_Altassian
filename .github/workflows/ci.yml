@@ -29,6 +29,24 @@ jobs:
         run: npm run lint:jsx
       - name: Validate the Netlify demo website
         run: npm run validate:site
+      - name: Smoke-test the local static server
+        shell: bash
+        run: |
+          PORT=8080 npm run site > /tmp/joeygpt-site.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 0.25
+          done
+          for path in / /anime-bg.css /styles.css /sandwich-assembly.gif; do
+            status="$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:8080${path}")"
+            echo "GET ${path} -> ${status}"
+            test "${status}" = "200"
+          done
+          status="$(curl --path-as-is --silent --output /tmp/joeygpt-traversal --write-out '%{http_code}' http://127.0.0.1:8080/../package.json)"
+          echo "GET /../package.json -> ${status} (must not be 200)"
+          test "${status}" != "200"
       - name: Run offline unit tests
         run: npm test
       - name: Install Forge CLI
