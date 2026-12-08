@@ -29,7 +29,7 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicates)], [], "HTML element IDs must be unique.");
 
-for (const id of ["toast", "menu", "nav", "search", "filter", "copy", "refresh", "close-modal", "modal"]) {
+for (const id of ["toast", "menu", "nav", "search", "filter", "copy", "refresh", "close-modal", "modal", "joey-chat-layer", "joey-chat-frame", "joey-chat-close"]) {
   assert.ok(ids.includes(id), "Missing element required by the demo script: #" + id);
 }
 
