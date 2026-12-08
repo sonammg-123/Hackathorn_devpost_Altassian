@@ -25,7 +25,7 @@ const server = createServer(async (request, response) => {
   try { pathname = decodeURIComponent(rawPath).replace(/\\/g, '/'); }
   catch { sendText(response, 400, 'Bad request path'); return; }
   if (pathname.split('/').includes('..')) { sendText(response, 403, 'Path traversal is not allowed'); return; }
-  const candidate = resolve(SITE_ROOT, pathname.replace(/^\\/+/, '') || 'index.html');
+  const candidate = resolve(SITE_ROOT, pathname.replace(/^\/+/, '') || 'index.html');
   if (!isInsideSite(candidate)) { sendText(response, 403, 'Path traversal is not allowed'); return; }
   try {
     const actualPath = await realpath(candidate);
