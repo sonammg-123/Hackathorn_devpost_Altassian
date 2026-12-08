@@ -24,12 +24,16 @@ assert.ok(html.includes('id="issue-rows"'), "The issue list is missing.");
 assert.ok(html.includes('id="handoff-text"'), "The handoff preview is missing.");
 assert.ok(html.includes('href="/styles.css"'), "The stylesheet must be linked.");
 assert.ok(html.includes('src="/app.js"'), "The demo script must be linked.");
+assert.ok(html.includes('href="https://joeygpt.netlify.app/"') && html.includes('Create account / Sign in with Google'), "The live JoeyGPT account entry point is missing.");
+assert.ok(html.includes('class="joey-fab"') && html.includes('Try live JoeyGPT'), "The live JoeyGPT launcher is missing.");
+assert.ok(html.includes('id="try-joey"'), "The live JoeyGPT onboarding section is missing.");
+assert.ok(!html.includes("<iframe"), "The live assistant should open directly instead of relying on an embedded iframe.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicates)], [], "HTML element IDs must be unique.");
 
-for (const id of ["toast", "menu", "nav", "search", "filter", "copy", "refresh", "close-modal", "modal", "joey-chat-layer", "joey-chat-frame", "joey-chat-close"]) {
+for (const id of ["toast", "menu", "nav", "search", "filter", "copy", "refresh", "close-modal", "modal"]) {
   assert.ok(ids.includes(id), "Missing element required by the demo script: #" + id);
 }
 
@@ -63,6 +67,7 @@ assert.ok(css.includes(".workspace") && css.includes("@media"), "The demo needs 
 assert.ok(html.includes('class="sandwich-layer bread-bottom"') && html.includes('class="sandwich-layer bread-top"'), "The animated sandwich needs its bread layers.");
 assert.ok(["butter", "lettuce", "tomato", "cheese", "filling"].every((layer) => html.includes('sandwich-layer ' + layer)), "The animated sandwich is missing a filling layer.");
 assert.ok(css.includes("@keyframes layer-arrive") && css.includes("prefers-reduced-motion"), "The sandwich assembly needs an animation and a reduced-motion fallback.");
+assert.ok(css.includes(".live-start") && css.includes(".live-capabilities"), "The live JoeyGPT onboarding section needs its styling.");
 
 console.log(
   "Netlify demo validation passed: " + ids.length + " unique static page IDs, " +
