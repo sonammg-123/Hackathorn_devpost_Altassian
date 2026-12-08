@@ -8,6 +8,55 @@ JoeyGPT TeamMate is a standalone Atlassian Forge application for Jira. It gives 
 
 This repository is separate from the existing live JoeyGPT project. It does not import, modify, deploy, or depend on `sonammg-123/JoeyGPT`.
 
+## Start here (plain English)
+
+JoeyGPT TeamMate is a Jira project companion that helps teams spot delivery risks, understand blockers, check possible decision changes, and plan practical next steps. This repository contains both a local interactive website demo and a separate Atlassian Forge app that reads real Jira data when installed.
+
+| Part | What it does | What you need |
+|---|---|---|
+| `site/` — interactive demo | A browser-based project workspace where you can create projects and work items, run transparent risk checks, and ask the local JoeyGPT project advisor questions. Demo data is saved in that browser on that device; it is not a shared cloud account or a live Jira connection. | Node.js 18 or newer; no API key or extra install needed |
+| `src/` + `manifest.yml` — Jira app | The Atlassian Forge app: an issue panel, Rovo agent actions, and read-only MCP tools that analyze Jira information using the current user's permissions. | An Atlassian account, a Jira Cloud site, and the Forge CLI |
+
+### Run the website in about 30 seconds
+
+    git clone https://github.com/sonammg-123/Hackathorn_devpost_Altassian.git
+    cd Hackathorn_devpost_Altassian
+    npm run site
+
+Open http://localhost:8080. To run the tests, open a second terminal in the repository and run:
+
+    npm test
+
+The demo server uses only Node.js built-ins. No `npm install`, database, API key, or Atlassian account is needed to explore the local website.
+
+### How it works
+
+    LOCAL DEMO
+    Browser -> Node static server (npm run site) -> site/ website
+                                          |
+                                          +-> projects + work items in browser storage
+                                          +-> transparent risk checks + JoeyGPT project advisor
+
+    REAL JIRA APP
+    Jira Cloud -> Forge app (src/ + manifest.yml) -> Jira-authorized issue data
+                                                    -> risk signals + handoffs
+                                                    -> Rovo agent / read-only MCP tools
+
+### Folder map
+
+| Path | What's inside |
+|---|---|
+| `site/` | Static website, interactive demo workspace, styles, favicon, and sandwich animation |
+| `src/frontend/` | Forge issue-panel user interface |
+| `src/resolvers/` | Forge resolvers and Rovo/MCP action handlers |
+| `src/utils/` | Reusable input validation and deterministic Jira risk-analysis rules |
+| `tests/` | Offline unit tests for the analysis and input logic |
+| `scripts/` | Local static server and repository validation scripts |
+| `docs/` | Setup, privacy, judge-demo, and hackathon submission guides |
+| `manifest.yml` | Atlassian Forge app modules, scopes, and resources |
+| `netlify.toml` | Netlify publish directory and response headers |
+| `package.json` | Node scripts, engine requirement, and Forge dependencies |
+
 ## Features
 
 - Jira issue panel with a context snapshot: summary, status, assignee, priority, due date, comments, and linked work.
