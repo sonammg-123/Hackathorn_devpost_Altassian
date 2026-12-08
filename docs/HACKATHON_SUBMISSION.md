@@ -1,5 +1,9 @@
 # Codegeist 2026 submission checklist
 
+## Project participation
+
+This is an individual, solo-built project created and submitted by one developer. There are no co-builders or additional team members. The product serves software teams, but the hackathon entry is a single-person project. Use first-person singular (\"I built\", \"my project\") in the Devpost description and demo narration.
+
 ## Category and bonus targets
 
 - Main category: **Apps for Software Teams**
