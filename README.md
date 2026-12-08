@@ -14,7 +14,7 @@ JoeyGPT TeamMate is a Jira project companion that helps teams spot delivery risk
 
 | Part | What it does | What you need |
 |---|---|---|
-| `site/` — interactive demo | A browser-based project workspace where you can create projects and work items, run transparent risk checks, and ask the local JoeyGPT project advisor questions. Demo data is saved in that browser on that device; it is not a shared cloud account or a live Jira connection. | Node.js 18 or newer; no API key or extra install needed |
+| `site/` — interactive demo | A browser-based project workspace where you can create projects and work items, run transparent risk checks, and ask the local rules-based project helper questions. This helper is separate from the full JoeyGPT AI app. Demo data is saved in that browser on that device; it is not a shared cloud account or a live Jira connection. | Node.js 18 or newer; no API key or extra install needed |
 | `src/` + `manifest.yml` — Jira app | The Atlassian Forge app: an issue panel, Rovo agent actions, and read-only MCP tools that analyze Jira information using the current user's permissions. | An Atlassian account, a Jira Cloud site, and the Forge CLI |
 
 ### Run the website in about 30 seconds
@@ -56,6 +56,10 @@ The demo server uses only Node.js built-ins. No `npm install`, database, API key
 | `manifest.yml` | Atlassian Forge app modules, scopes, and resources |
 | `netlify.toml` | Netlify publish directory and response headers |
 | `package.json` | Node scripts, engine requirement, and Forge dependencies |
+
+## Opening the full JoeyGPT app
+
+The **Help & JoeyGPT** area includes an **Open JoeyGPT** link to the standalone [JoeyGPT app](https://joeygpt.netlify.app/). It opens in a new tab. The full assistant runs as a separate application; it does not automatically receive or share the TeamMate browser workspace. TeamMate's quick project helper remains local and uses the task details entered into this demo.
 
 ## Features
 
