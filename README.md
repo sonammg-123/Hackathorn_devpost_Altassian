@@ -2,6 +2,8 @@
 
 **From scattered context to clear action.**
 
+Built independently by one developer as a solo project for Atlassian Codegeist 2026. The product is designed to help software teams; the project itself has one creator.
+
 JoeyGPT TeamMate is a standalone Atlassian Forge application for Jira. It gives teams an evidence-first snapshot of an issue, highlights delivery risks and possible decision changes, prepares handoffs, and creates a follow-up task only after an explicit user click.
 
 This repository is separate from the existing live JoeyGPT project. It does not import, modify, deploy, or depend on `sonammg-123/JoeyGPT`.
