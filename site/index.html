@@ -8,9 +8,63 @@
   <title>JoeyGPT TeamMate — Project intelligence</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/anime-bg.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <div class="anime-bg" aria-hidden="true">
+    <svg viewBox="0 0 620 660" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <linearGradient id="bread-crust" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset=".55" stop-color="#e99c4d"/><stop offset="1" stop-color="#a95633"/></linearGradient>
+        <linearGradient id="cheese-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff07d"/><stop offset="1" stop-color="#f5a92c"/></linearGradient>
+      </defs>
+      <ellipse cx="310" cy="444" rx="244" ry="190" fill="#9e69ff" opacity=".13" class="anime-glow"/>
+      <g class="sandwich-float">
+        <g class="anime-layer layer-bottom">
+          <path d="M124 490 Q131 469 166 466 L456 466 Q489 470 496 492 L483 529 Q477 550 448 553 L169 553 Q139 550 132 527Z" fill="url(#bread-crust)" stroke="#1b1024" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M154 489 Q169 479 197 480 L445 480 Q469 482 479 496" fill="none" stroke="#ffe2a0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M161 526 Q292 543 465 526" fill="none" stroke="#9d4d2e" stroke-width="7" stroke-linecap="round"/>
+          <g fill="#fff0c2" opacity=".8"><circle cx="188" cy="504" r="3"/><circle cx="229" cy="517" r="3"/><circle cx="397" cy="502" r="3"/><circle cx="447" cy="516" r="3"/></g>
+        </g>
+        <g class="anime-layer layer-patty">
+          <path d="M133 460 Q141 432 178 429 L444 429 Q482 433 491 462 L476 485 Q462 497 439 494 L174 494 Q147 490 136 478Z" fill="#6b332b" stroke="#1b1024" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M163 452 Q250 437 344 448 M361 475 Q410 486 464 472" fill="none" stroke="#bb7251" stroke-width="8" stroke-linecap="round"/>
+          <path d="M194 480 L206 469 M296 479 L309 466 M397 482 L411 469" stroke="#41232a" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="anime-layer layer-cheese">
+          <path d="M142 429 Q146 405 179 403 L452 403 Q480 407 489 430 L463 452 L449 482 L420 455 L393 470 L368 448 L180 450Z" fill="url(#cheese-fill)" stroke="#1b1024" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M168 416 Q271 408 433 416" fill="none" stroke="#fff7b2" stroke-width="8" stroke-linecap="round"/>
+          <path d="M463 442 L449 477 L434 459" fill="none" stroke="#d88924" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="anime-layer layer-tomatoes">
+          <g transform="rotate(-8 235 393)"><ellipse cx="235" cy="393" rx="58" ry="28" fill="#e94d4e" stroke="#1b1024" stroke-width="11"/><ellipse cx="235" cy="393" rx="40" ry="17" fill="#ff887b" stroke="#a72d46" stroke-width="4"/><g fill="#ffe8aa"><ellipse cx="216" cy="391" rx="4" ry="7"/><ellipse cx="238" cy="386" rx="4" ry="6"/><ellipse cx="251" cy="398" rx="4" ry="6"/><ellipse cx="230" cy="402" rx="4" ry="5"/></g></g>
+          <g transform="rotate(9 378 390)"><ellipse cx="378" cy="390" rx="55" ry="27" fill="#ef5550" stroke="#1b1024" stroke-width="11"/><ellipse cx="378" cy="390" rx="37" ry="16" fill="#ff9580" stroke="#a72d46" stroke-width="4"/><g fill="#ffe8aa"><ellipse cx="361" cy="386" rx="4" ry="6"/><ellipse cx="382" cy="384" rx="4" ry="6"/><ellipse cx="392" cy="397" rx="4" ry="6"/></g></g>
+        </g>
+        <g class="anime-layer layer-lettuce">
+          <path d="M111 382 Q128 345 163 366 Q184 328 220 357 Q250 329 282 357 Q312 326 344 355 Q379 331 407 361 Q445 337 500 380 L479 410 Q450 398 426 419 Q394 398 369 419 Q336 399 309 421 Q276 398 248 420 Q217 400 187 418 Q151 399 126 412Z" fill="#76cb63" stroke="#1b1024" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M141 380 Q161 360 186 383 M211 375 Q237 350 260 378 M289 379 Q314 350 339 378 M370 380 Q396 354 421 382 M440 386 Q461 366 481 387" fill="none" stroke="#c8f59a" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g class="anime-layer layer-top-bread">
+          <path d="M137 365 C139 284 204 221 306 216 C410 211 477 278 478 365 Q478 389 453 391 L163 391 Q139 389 137 365Z" fill="url(#bread-crust)" stroke="#1b1024" stroke-width="15" stroke-linejoin="round"/>
+          <path d="M165 348 C177 286 226 245 306 240 C382 236 438 276 452 340" fill="none" stroke="#ffe5a6" stroke-width="12" stroke-linecap="round"/>
+          <path d="M163 375 Q298 389 451 375" fill="none" stroke="#a85231" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#fff0bd" stroke="#1b1024" stroke-width="3"><ellipse cx="213" cy="293" rx="5" ry="11" transform="rotate(-28 213 293)"/><ellipse cx="254" cy="261" rx="5" ry="11" transform="rotate(18 254 261)"/><ellipse cx="310" cy="251" rx="5" ry="11" transform="rotate(-8 310 251)"/><ellipse cx="365" cy="266" rx="5" ry="11" transform="rotate(25 365 266)"/><ellipse cx="410" cy="300" rx="5" ry="11" transform="rotate(-18 410 300)"/></g>
+        </g>
+        <g class="anime-layer layer-face">
+          <ellipse cx="205" cy="341" rx="18" ry="10" fill="#ff88a7" opacity=".85"/><ellipse cx="409" cy="341" rx="18" ry="10" fill="#ff88a7" opacity=".85"/>
+          <ellipse cx="258" cy="327" rx="16" ry="23" fill="#fffdf4" stroke="#1b1024" stroke-width="7"/><ellipse cx="359" cy="327" rx="16" ry="23" fill="#fffdf4" stroke="#1b1024" stroke-width="7"/>
+          <ellipse cx="262" cy="330" rx="7" ry="14" fill="#38264b"/><ellipse cx="363" cy="330" rx="7" ry="14" fill="#38264b"/>
+          <circle cx="266" cy="319" r="5" fill="#fff"/><circle cx="367" cy="319" r="5" fill="#fff"/>
+          <path d="M301 350 Q309 359 317 350" fill="none" stroke="#1b1024" stroke-width="6" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g class="anime-sparkle sparkle-one"><path d="M94 262 L103 283 L124 292 L103 301 L94 322 L85 301 L64 292 L85 283Z" fill="#dfc2ff" stroke="#1b1024" stroke-width="4"/></g>
+      <g class="anime-sparkle sparkle-two"><path d="M512 390 L520 408 L538 416 L520 424 L512 442 L504 424 L486 416 L504 408Z" fill="#ffe18d" stroke="#1b1024" stroke-width="4"/></g>
+      <g class="anime-sparkle sparkle-three"><path d="M462 202 L468 217 L483 223 L468 229 L462 244 L456 229 L441 223 L456 217Z" fill="#cdb2ff" stroke="#1b1024" stroke-width="3"/></g>
+      <circle class="anime-sparkle sparkle-four" cx="119" cy="441" r="7" fill="#fff0a2" stroke="#1b1024" stroke-width="3"/>
+    </svg>
+  </div>
+
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="JoeyGPT TeamMate home"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">JoeyGPT <b>TeamMate</b></span></a>
