@@ -33,9 +33,19 @@ for (const id of ["toast", "menu", "nav", "search", "filter", "copy", "refresh",
   assert.ok(ids.includes(id), "Missing element required by the demo script: #" + id);
 }
 
+// These controls are intentionally inserted into the issue inspector when a
+// user selects a sample issue. Confirm their markup is present in the renderer.
+const dynamicIds = new Set(["detail-handoff", "detail-task"]);
+for (const id of dynamicIds) {
+  assert.ok(js.includes('id="' + id + '"'), "Missing dynamically rendered control: #" + id);
+}
+
 const referencedIds = [...js.matchAll(/byId\(["']([^"']+)["']\)/g)].map((match) => match[1]);
 for (const id of referencedIds) {
-  assert.ok(ids.includes(id), "The demo script refers to a missing HTML element: #" + id);
+  assert.ok(
+    ids.includes(id) || dynamicIds.has(id),
+    "The demo script refers to a missing HTML or dynamically rendered element: #" + id
+  );
 }
 
 for (const hash of [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])) {
@@ -52,6 +62,6 @@ assert.ok(
 assert.ok(css.includes(".workspace") && css.includes("@media"), "The demo needs workspace styling and responsive layout.");
 
 console.log(
-  "Netlify demo validation passed: " + ids.length + " unique page IDs, " +
-  referencedIds.length + " checked JavaScript element references, JavaScript syntax, navigation targets, and required assets."
+  "Netlify demo validation passed: " + ids.length + " unique static page IDs, " +
+  referencedIds.length + " checked JavaScript element references, dynamically rendered controls, JavaScript syntax, navigation targets, and required assets."
 );
