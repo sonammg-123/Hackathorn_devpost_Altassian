@@ -29,3 +29,42 @@ byId("close-modal").addEventListener("click",closeModal);byId("modal").addEventL
 byId("menu").addEventListener("click",()=>{const opened=byId("nav").classList.toggle("open");byId("menu").setAttribute("aria-expanded",String(opened))});
 document.querySelectorAll("#nav a").forEach(link=>link.addEventListener("click",()=>byId("nav").classList.remove("open")));
 renderPriority();renderIssues();renderHandoffs();
+
+
+// Open the user's existing JoeyGPT app in an embedded panel. Its own
+// Firebase sign-in and chat services remain hosted by JoeyGPT.
+const joeyChatLayer = byId("joey-chat-layer");
+const joeyChatFrame = byId("joey-chat-frame");
+let lastJoeyOpener = null;
+
+function openJoeyChat(event) {
+  if (!joeyChatLayer || !joeyChatFrame) return;
+  lastJoeyOpener = event?.currentTarget || document.activeElement;
+  joeyChatLayer.hidden = false;
+  joeyChatLayer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("joey-chat-open");
+  if (joeyChatFrame.dataset.loaded !== "true") {
+    joeyChatFrame.src = "https://joeygpt.netlify.app/";
+    joeyChatFrame.dataset.loaded = "true";
+  }
+  byId("joey-chat-close")?.focus();
+}
+
+function closeJoeyChat() {
+  if (!joeyChatLayer) return;
+  joeyChatLayer.hidden = true;
+  joeyChatLayer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("joey-chat-open");
+  lastJoeyOpener?.focus?.();
+}
+
+document.querySelectorAll("[data-open-joey]").forEach((button) => {
+  button.addEventListener("click", openJoeyChat);
+});
+document.querySelectorAll("[data-close-joey]").forEach((button) => {
+  button.addEventListener("click", closeJoeyChat);
+});
+byId("joey-chat-close")?.addEventListener("click", closeJoeyChat);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && joeyChatLayer && !joeyChatLayer.hidden) closeJoeyChat();
+});
