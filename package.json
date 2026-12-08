@@ -10,7 +10,8 @@
     "deploy": "forge deploy",
     "install:demo": "forge install --demo-site",
     "lint:js": "node --check src/index.js && node --check src/resolvers/index.js && node --check src/resolvers/actions.js && node --check src/utils/analysis.js && node --check src/utils/action-input.js",
-    "lint:jsx": "node scripts/validate-frontend.mjs"
+    "lint:jsx": "node scripts/validate-frontend.mjs",
+    "validate:site": "node scripts/validate-site.mjs"
   },
   "dependencies": {
     "@forge/api": "8.6.0",
